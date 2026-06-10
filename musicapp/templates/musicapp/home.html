@@ -1,0 +1,48 @@
+{% extends "musicapp/base.html" %}
+
+{% block content %}
+<div class="text-center mb-5">
+    <h1 class="display-5 fw-bold">How are you feeling today?</h1>
+    <p class="text-muted">Select your mood and we'll recommend the perfect Spotify tracks for you 🎵</p>
+</div>
+
+<div class="row g-4 justify-content-center">
+    {% for value, label in moods %}
+    <div class="col-6 col-md-4 col-lg-3">
+        <a href="/recommendations/?mood={{ value }}" class="text-decoration-none">
+            <div class="card text-center p-4 h-100 mood-card" data-mood="{{ value }}">
+                <div style="font-size: 3rem;">
+                    {% if value == "happy" %}😊
+                    {% elif value == "sad" %}😢
+                    {% elif value == "energetic" %}⚡
+                    {% elif value == "calm" %}😌
+                    {% elif value == "romantic" %}💕
+                    {% elif value == "angry" %}😠
+                    {% elif value == "focused" %}🎯
+                    {% endif %}
+                </div>
+                <h5 class="mt-3 text-white">{{ label }}</h5>
+            </div>
+        </a>
+    </div>
+    {% endfor %}
+</div>
+
+{% if recent_history %}
+<div class="mt-5">
+    <h4 class="mb-3 text-muted">Recent Mood History</h4>
+    <div class="d-flex flex-wrap gap-2">
+        {% for item in recent_history %}
+        <a href="/recommendations/?mood={{ item.mood }}" class="btn btn-outline-secondary btn-sm">
+            {{ item.get_mood_display }} &nbsp;<small class="text-muted">{{ item.created_at|date:"M d, H:i" }}</small>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<style>
+    .mood-card { transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; }
+    .mood-card:hover { transform: translateY(-6px); box-shadow: 0 8px 25px rgba(29,185,84,0.3); }
+</style>
+{% endblock %}

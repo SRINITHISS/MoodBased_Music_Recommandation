@@ -1,0 +1,52 @@
+{% extends "musicapp/base.html" %}
+
+{% block content %}
+<div class="d-flex align-items-center mb-4">
+    <a href="/" class="btn btn-outline-light me-3"><i class="fas fa-arrow-left"></i> Back</a>
+    <div>
+        <h2 class="mb-0">{{ mood_label }} Playlist</h2>
+        <p class="text-muted mb-0">Recommendations for your mood</p>
+    </div>
+</div>
+
+{% if error %}
+<div class="alert alert-warning">
+    <i class="fas fa-exclamation-triangle me-2"></i>{{ error }}
+</div>
+{% endif %}
+
+{% if tracks %}
+<div class="row g-4">
+    {% for track in tracks %}
+    <div class="col-12 col-md-6 col-lg-4">
+        <div class="card h-100">
+            {% if track.image %}
+            <img src="{{ track.image }}" class="card-img-top" style="border-radius:12px 12px 0 0; height:200px; object-fit:cover;" alt="{{ track.name }}">
+            {% else %}
+            <div style="height:200px; background:#2a2a2a; border-radius:12px 12px 0 0; display:flex; align-items:center; justify-content:center;">
+                <i class="fas fa-music fa-3x text-muted"></i>
+            </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h6 class="card-title text-white mb-1">{{ track.name }}</h6>
+                <p class="text-muted small mb-3">{{ track.artist }}</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a href="{{ track.url }}" target="_blank" class="btn btn-outline-light btn-sm flex-fill">
+                        <i class="fas fa-info-circle me-1"></i> Last.fm
+                    </a>
+                    <a href="{{ track.spotify_url }}" target="_blank" class="btn btn-spotify btn-sm flex-fill">
+                        <i class="fab fa-spotify me-1"></i> Spotify
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% elif not error %}
+<div class="text-center py-5 text-muted">
+    <i class="fas fa-music fa-3x mb-3"></i>
+    <p>No tracks found. Try a different mood.</p>
+</div>
+{% endif %}
+{% endblock %}
